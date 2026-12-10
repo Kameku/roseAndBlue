@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/caveat/600.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-ink: #1f2530;
+  --color-text: #3d4450;
+  --color-muted: #5e6672;
+  --color-cream: #fcfaf7;
+  --color-line: #eae5df;
+  --color-studio: #e9eef2;
+  --color-pastel: #f4c6d7;
+  --color-rose-soft: #f7e6ef;
+  --color-rose-dark: #7e2f52;
+  --color-rose-text: #6b3550;
+  --color-blue-soft: #ddeff7;
+  --color-blue: #2e6e8e;
+  --color-blue-dark: #245a74;
+  --color-butter: #fbf1d6;
+  --color-grey-soft: #eef2f5;
+  --color-xmas: #d25321;
+  --color-xmas-soft: #fff4ea;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Barra superior que gira sin parar */
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker { animation: none; }
+}
